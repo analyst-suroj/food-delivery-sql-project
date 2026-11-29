@@ -266,4 +266,39 @@ from orders
 group by restaurant_name
 order by unique_item desc ;
 
+select city,
+       count(order_id) as total_orders,
+avg(rating) as avg_rating
+from orders
+where delivery_time_min between 20 and 45
+group by city
+order by total_orders desc ;
+
+CREATE TABLE restaurants (
+    restaurant_id INT AUTO_INCREMENT PRIMARY KEY,
+    restaurant_name VARCHAR(100),
+    partner_tier VARCHAR(20),
+    commission_rate DECIMAL(4,2)
+);
+
+INSERT INTO restaurants (restaurant_name, partner_tier, commission_rate)
+SELECT DISTINCT
+    restaurant_name,
+    'Gold',
+    0.15
+FROM orders;
+
+INSERT INTO restaurants (restaurant_name, partner_tier, commission_rate)
+VALUES ('New Cafe', 'Silver', 0.10);
+select * from restaurants;
+
+SELECT
+    o.order_id,
+    o.restaurant_name,
+    o.food_item,
+    r.partner_tier
+FROM orders AS o
+INNER JOIN restaurants AS r
+    ON o.restaurant_name = r.restaurant_name
+LIMIT 10;
 
